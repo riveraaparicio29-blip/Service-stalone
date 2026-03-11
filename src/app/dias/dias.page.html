@@ -1,0 +1,23 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Días Vividos
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div id="container" class="ion-text-center">
+    <h2>
+      {{ usuario.getNombre() || 'Usuario' }}, naciste el {{ fechaFormateada }}
+    </h2>
+
+    <h3>
+      ¡Has vivido un total de {{ diasVividos }} días!
+    </h3>
+
+    <ion-button expand="full" routerLink="/home">
+      Volver al inicio
+    </ion-button>
+  </div>
+</ion-content>

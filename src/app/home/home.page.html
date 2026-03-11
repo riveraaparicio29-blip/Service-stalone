@@ -1,20 +1,38 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Calcular días vividos
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
+<ion-content class="ion-padding">
   <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <strong>Ingresa tu nombre</strong>
+
+    <ion-input
+      [(ngModel)]="userName"
+      (ionInput)="guardarNombre()"
+      placeholder="user name">
+    </ion-input>
+
+    <br>
+
+    <strong>Selecciona tu fecha de nacimiento</strong>
+
+     <ion-input
+      type="date"
+      [(ngModel)]="fechaNacimiento"
+      placeholder="AAAA-MM-DD">
+    </ion-input>
+    <br><br>
+
+    <ion-button expand="full" (click)="calcularDias()">
+      Calcular días vividos
+    </ion-button>
+
+    <p *ngIf="usuario.getNombre()">  <!-- 👈 Cambiado a getNombre() -->
+      Bienvenido {{ usuario.getNombre() }}
+    </p>
   </div>
 </ion-content>
